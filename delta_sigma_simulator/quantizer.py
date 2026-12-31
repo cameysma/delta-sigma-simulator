@@ -25,7 +25,8 @@ class QuantizerDelayHysteresis(Quantizer):
         self.t_step = 10e-12
 
     def next(self, y):
-        y_v = lambda t : self.v * y(t) + self.v_s
+        # The input signal can return a one-element array, whereas brentq needs a scalar
+        y_v = lambda t : np.asarray(self.v * y(t) + self.v_s).item()
 
         dt = self.t_step
 
